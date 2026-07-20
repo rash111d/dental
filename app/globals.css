@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0f172a;
+  --color-sky-accent: #38bdf8;
+  --color-teal-accent: #14b8a6;
+  --color-soft: #f7f8fa;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --line: rgba(15, 23, 42, 0.1);
+  --glass: rgba(255, 255, 255, 0.72);
+  --shadow-soft: 0 24px 80px rgba(15, 23, 42, 0.12);
+  --shadow-lift: 0 34px 90px rgba(20, 184, 166, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: clip;
+  scroll-padding-top: 96px;
+  scroll-behavior: smooth;
+  background: #ffffff;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  background:
+    linear-gradient(180deg, rgba(247, 248, 250, 0.9), rgba(255, 255, 255, 0.98) 34rem),
+    #ffffff;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  content: "";
+  background:
+    linear-gradient(115deg, rgba(56, 189, 248, 0.14), transparent 26rem),
+    linear-gradient(245deg, rgba(20, 184, 166, 0.12), transparent 32rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(247, 248, 250, 0.9));
+  pointer-events: none;
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  opacity: 0.32;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 68%);
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container-premium {
+  width: min(100% - clamp(24px, 6vw, 32px), 1180px);
+  margin-inline: auto;
+}
+
+.section-space {
+  padding-block: clamp(58px, 10vw, 148px);
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58)),
+    rgba(255, 255, 255, 0.68);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(24px);
+}
+
+.premium-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72)),
+    rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.soft-gradient-text {
+  background: linear-gradient(115deg, #0f172a 0%, #105264 48%, #14b8a6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.light-ribbon {
+  position: absolute;
+  inset: auto -8% 8% -8%;
+  height: 42%;
+  background:
+    linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.16), transparent),
+    linear-gradient(120deg, rgba(20, 184, 166, 0.1), transparent 60%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+@supports not (overflow: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 640px) {
+  .glass-panel {
+    border-radius: 24px;
+    backdrop-filter: blur(18px);
+  }
+
+  .premium-card {
+    border-radius: 26px;
+  }
+
+  .light-ribbon {
+    inset-inline: 0;
+    height: 30%;
+    filter: blur(14px);
+  }
+}
+
+.ripple {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.52);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 680ms ease-out forwards;
+}
+
+@keyframes ripple {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(18);
+  }
+}
+
+.animated-surface {
+  background-size: 180% 180%;
+  animation: surfaceShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes surfaceShift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #eef2f7, #f8fafc, #eef2f7);
+  background-size: 240% 100%;
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.map-frame {
+  filter: saturate(0.86) contrast(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
